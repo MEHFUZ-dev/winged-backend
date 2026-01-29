@@ -1,34 +1,43 @@
 package com.example.portfolio.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
-@AllArgsConstructor
-@NoArgsConstructor
-@Getter
-@Setter
-@ToString
-public class Portfolio {
+public class Employee {
 
     @Id
-    private long id;
-    private long staffId;
-    private String fullName;
-    private String email;
-    private String phone;
-    private String department;
-    private String skills;
-    private String github;
-    private String linkedin;
-    private String startDate;
-    private String endDate;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-//    @ElementCollection
-//    private List<String> userProject;
+    private String empCode;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "project_id", referencedColumnName = "id")
-    private ProjectDetails projectDetails;
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "personal_id", nullable = false)
+    private PersonalInfo personalInfo;
+
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "professional_id", nullable = false)
+    private ProfessionalInfo professionalInfo;
+
+    public Employee() {}
+
+    public Employee(String empCode, PersonalInfo personalInfo, ProfessionalInfo professionalInfo) {
+        this.empCode = empCode;
+        this.personalInfo = personalInfo;
+        this.professionalInfo = professionalInfo;
+    }
+
+    // Getters & Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getEmpCode() { return empCode; }
+    public void setEmpCode(String empCode) { this.empCode = empCode; }
+
+    public PersonalInfo getPersonalInfo() { return personalInfo; }
+    public void setPersonalInfo(PersonalInfo personalInfo) { this.personalInfo = personalInfo; }
+
+    public ProfessionalInfo getProfessionalInfo() { return professionalInfo; }
+    public void setProfessionalInfo(ProfessionalInfo professionalInfo) { this.professionalInfo = professionalInfo; }
 }

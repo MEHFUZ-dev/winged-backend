@@ -1,5 +1,6 @@
 package com.example.portfolio.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,6 +20,8 @@ public class ProjectDetails {
     private String description;
     private String techStack;
 
-    @OneToOne(mappedBy = "projectDetails")
+    @JsonBackReference
+    @ManyToOne
+    @JoinColumn(name = "portfolio_id")
     private Portfolio portfolio;
 }
