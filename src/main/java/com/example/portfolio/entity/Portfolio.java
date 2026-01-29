@@ -1,43 +1,55 @@
 package com.example.portfolio.entity;
 
-import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.List;
+
+@Getter
+@Setter
 @Entity
-public class Employee {
+public class Portfolio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String empCode;
+    // ---------------- SKILLS ----------------
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name = "personal_id", nullable = false)
-    private PersonalInfo personalInfo;
+    @ElementCollection
+    @CollectionTable(
+            name = "portfolio_skills",
+            joinColumns = @JoinColumn(name = "portfolio_id")
+    )
+    @Column(name = "skill", nullable = false)
+    @NotEmpty(message = "Skills list cannot be empty")
+    @Size(min = 1, max = 20, message = "You can add 1 to 20 skills only")
+    private List<@NotBlank(message = "Skill cannot be blank") String> skills;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name = "professional_id", nullable = false)
-    private ProfessionalInfo professionalInfo;
+    // ---------------- DESIGNATION ----------------
 
-    public Employee() {}
+    @NotBlank(message = "Portfolio designation is required")
+    @Size(min = 2, max = 50, message = "Designation must be 2 to 50 characters")
+    @Column(nullable = false)
+    private String designation;
 
-    public Employee(String empCode, PersonalInfo personalInfo, ProfessionalInfo professionalInfo) {
-        this.empCode = empCode;
-        this.personalInfo = personalInfo;
-        this.professionalInfo = professionalInfo;
+    // ---------------- PROJECTS ----------------
+
+    @OneToMany(mappedBy = "portfolio",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @JsonManagedReference
+    @NotEmpty(message = "At least one project is required")
+    private List<@Valid Project> projects;
+
+    public void setProjects(List<Project> projects) {
+        this.projects = projects;
+        if (projects != null) {
+            projects.forEach(p -> p.setPortfolio(this));
+        }
     }
-
-    // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getEmpCode() { return empCode; }
-    public void setEmpCode(String empCode) { this.empCode = empCode; }
-
-    public PersonalInfo getPersonalInfo() { return personalInfo; }
-    public void setPersonalInfo(PersonalInfo personalInfo) { this.personalInfo = personalInfo; }
-
-    public ProfessionalInfo getProfessionalInfo() { return professionalInfo; }
-    public void setProfessionalInfo(ProfessionalInfo professionalInfo) { this.professionalInfo = professionalInfo; }
 }

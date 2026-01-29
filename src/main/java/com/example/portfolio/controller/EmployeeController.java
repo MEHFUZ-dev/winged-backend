@@ -1,44 +1,76 @@
 package com.example.portfolio.controller;
 
-import com.example.portfolio.entity.Portfolio;
+import com.example.portfolio.entity.Employee;
 import com.example.portfolio.service.EmployeeService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/portfolios")
-public class PortfolioController {
+@RequestMapping("/api/employees")
+@CrossOrigin(origins = "*")
+public class EmployeeController {
 
-    @Autowired
-    private EmployeeService portfolioService;
+    private final EmployeeService service;
 
-    @PostMapping("/save")
-    public ResponseEntity<Portfolio> savePortfolio(@RequestBody Portfolio portfolio) {
-        Portfolio savedPortfolio = portfolioService.savePortfolio(portfolio);
-        return ResponseEntity.ok(savedPortfolio);
+    public EmployeeController(EmployeeService service) {
+        this.service = service;
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<List<Portfolio>> getAllPortfolios() {
-        List<Portfolio> portfolios = portfolioService.getAllPortfolios();
-        return ResponseEntity.ok(portfolios);
+    @PostMapping("/create-user")
+    public ResponseEntity<Employee> save(@Valid @RequestBody Employee employee) {
+        return new ResponseEntity<>(service.save(employee), HttpStatus.CREATED);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Portfolio> getPortfolioById(@PathVariable Long id) {
-        Portfolio portfolio = portfolioService.getPortfolioById(id);
-        if (portfolio == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(portfolio);
+    @GetMapping("/all-users")
+    public ResponseEntity<List<Employee>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deletePortfolio(@PathVariable Long id) {
-        portfolioService.deletePortfolio(id);
-        return ResponseEntity.ok("Portfolio deleted successfully!");
+    @GetMapping("/user-by-id/{id}")
+    public ResponseEntity<Employee> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
+
+    @DeleteMapping("/delete-by-id/{id}")
+    public ResponseEntity<String> deleteById(@PathVariable Long id) {
+        service.deleteById(id);
+        return ResponseEntity.ok("Employee deleted with id " + id);
+    }
+
+    @GetMapping("/user-by-email/{email}")
+    public ResponseEntity<Employee> getByEmail(@PathVariable String email) {
+        return ResponseEntity.ok(service.getByEmail(email));
+    }
+
+    @GetMapping("/user-by-empId/{employeeId}")
+    public ResponseEntity<Employee> getByEmployeeId(@PathVariable Long employeeId) {
+        return ResponseEntity.ok(service.getByEmployeeId(employeeId));
+    }
+
+    @GetMapping("/user-by-designation/{designation}")
+    public ResponseEntity<List<Employee>> getByDesignation(@PathVariable String designation) {
+        return ResponseEntity.ok(service.getByDesignation(designation));
+    }
+
+    @GetMapping("/user-by-phone/{phone}")
+    public ResponseEntity<Employee> getByPhone(@PathVariable String phone) {
+        return ResponseEntity.ok(service.getByPhone(phone));
+    }
+
+    @GetMapping("/user-by-skill/{skill}")
+    public ResponseEntity<List<Employee>> getBySkill(@PathVariable String skill) {
+        return ResponseEntity.ok(service.getBySkill(skill));
+    }
+
+
+    @GetMapping("/user-by-aadhar/{aadharNo}")
+    public ResponseEntity<Employee> getByAadhar(@PathVariable String aadharNo) {
+        return ResponseEntity.ok(service.getByAadhar(aadharNo));
+    }
+
+
 }
