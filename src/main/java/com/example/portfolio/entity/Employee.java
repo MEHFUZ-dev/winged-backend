@@ -43,6 +43,14 @@ public class Employee {
     @Column(unique = true)
     private String email;
 
+//    ---------------
+    @Column(nullable = false)
+    private String password;
+
+    @Column
+    private String token;
+
+//========================
     @NotBlank(message = "Phone is required")
     @Pattern(regexp = "[0-9]{10}", message = "Phone must be 10 digits")
     @Column(unique = true)
@@ -73,6 +81,7 @@ public class Employee {
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "portfolio_id")
-    @NotNull(message = "Portfolio is required")
     private Portfolio portfolio;
+
+
 }

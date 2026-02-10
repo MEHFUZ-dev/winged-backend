@@ -21,56 +21,109 @@ public class EmployeeController {
     }
 
     @PostMapping("/create-user")
-    public ResponseEntity<Employee> save(@Valid @RequestBody Employee employee) {
-        return new ResponseEntity<>(service.save(employee), HttpStatus.CREATED);
+    public ResponseEntity<?> save(@Valid @RequestBody Employee employee) {
+        try {
+            return new ResponseEntity<>(service.save(employee), HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
     }
 
     @GetMapping("/all-users")
-    public ResponseEntity<List<Employee>> getAll() {
-        return ResponseEntity.ok(service.getAll());
+    public ResponseEntity<?> getAll() {
+        try {
+            return ResponseEntity.ok(service.getAll());
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
 
     @GetMapping("/user-by-id/{id}")
-    public ResponseEntity<Employee> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
+    public ResponseEntity<?> getById(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(service.getById(id));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
 
     @DeleteMapping("/delete-by-id/{id}")
-    public ResponseEntity<String> deleteById(@PathVariable Long id) {
-        service.deleteById(id);
-        return ResponseEntity.ok("Employee deleted with id " + id);
+    public ResponseEntity<?> deleteById(@PathVariable Long id) {
+        try {
+            service.deleteById(id);
+            return ResponseEntity.ok("Employee deleted with id " + id);
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
 
     @GetMapping("/user-by-email/{email}")
-    public ResponseEntity<Employee> getByEmail(@PathVariable String email) {
-        return ResponseEntity.ok(service.getByEmail(email));
-    }
-
-    @GetMapping("/user-by-empId/{employeeId}")
-    public ResponseEntity<Employee> getByEmployeeId(@PathVariable Long employeeId) {
-        return ResponseEntity.ok(service.getByEmployeeId(employeeId));
-    }
-
-    @GetMapping("/user-by-designation/{designation}")
-    public ResponseEntity<List<Employee>> getByDesignation(@PathVariable String designation) {
-        return ResponseEntity.ok(service.getByDesignation(designation));
+    public ResponseEntity<?> getByEmail(@PathVariable String email) {
+        try {
+            return ResponseEntity.ok(service.getByEmail(email));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
 
     @GetMapping("/user-by-phone/{phone}")
-    public ResponseEntity<Employee> getByPhone(@PathVariable String phone) {
-        return ResponseEntity.ok(service.getByPhone(phone));
+    public ResponseEntity<?> getByPhone(@PathVariable String phone) {
+        try {
+            return ResponseEntity.ok(service.getByPhone(phone));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
+
+    @GetMapping("/user-by-empId/{employeeId}")
+    public ResponseEntity<?> getByEmployeeId(@PathVariable Long employeeId) {
+        try {
+            return ResponseEntity.ok(service.getByEmployeeId(employeeId));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @GetMapping("/user-by-designation/{designation}")
+    public ResponseEntity<?> getByDesignation(@PathVariable String designation) {
+        try {
+            return ResponseEntity.ok(service.getByDesignation(designation));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
+    }
+
+//    @GetMapping("/user-by-phone/{phone}")
+//    public ResponseEntity<?> getByPhone2(@PathVariable String phone) {
+//        try {
+//            return ResponseEntity.ok(service.getByPhone(phone));
+//        } catch (Exception e) {
+//            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+//        }
+//    }
 
     @GetMapping("/user-by-skill/{skill}")
-    public ResponseEntity<List<Employee>> getBySkill(@PathVariable String skill) {
-        return ResponseEntity.ok(service.getBySkill(skill));
-    }
+    public ResponseEntity<?> getBySkill(@PathVariable String skill) {
+        try {
 
+            return ResponseEntity.ok(service.getBySkill(skill));
+
+        } catch (Exception e) {
+
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
+    }
 
     @GetMapping("/user-by-aadhar/{aadharNo}")
-    public ResponseEntity<Employee> getByAadhar(@PathVariable String aadharNo) {
-        return ResponseEntity.ok(service.getByAadhar(aadharNo));
+    public ResponseEntity<?> getByAadhar(@PathVariable String aadharNo) {
+        try {
+            return ResponseEntity.ok(service.getByAadhar(aadharNo));
+        } catch (Exception e) {
+
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
+
 
 
 }

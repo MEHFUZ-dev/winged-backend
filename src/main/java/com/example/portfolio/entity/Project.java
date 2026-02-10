@@ -40,6 +40,8 @@ public class Project {
     @ManyToOne
     @JoinColumn(name = "portfolio_id")
     @JsonBackReference
-    @NotNull(message = "Portfolio reference is required")
+
+
     private Portfolio portfolio;
+
 }
