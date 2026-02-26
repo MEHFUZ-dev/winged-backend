@@ -6,8 +6,17 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import org.springframework.web.multipart.MultipartFile;
+import java.nio.file.*;
+import java.io.IOException;
+
 
 @RestController
 @RequestMapping("/api/employees")
@@ -20,14 +29,34 @@ public class EmployeeController {
         this.service = service;
     }
 
-    @PostMapping("/create-user")
-    public ResponseEntity<?> save(@Valid @RequestBody Employee employee) {
+    @PostMapping(value = "/create-user", consumes = "multipart/form-data")
+    public ResponseEntity<?> save(
+            @RequestPart("employee") @Valid Employee employee,
+            @RequestPart("image") MultipartFile image) {
+
         try {
+
+            String fileName = System.currentTimeMillis() + "_" + image.getOriginalFilename();
+
+            Path uploadPath = Paths.get("uploads");
+
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            Files.copy(image.getInputStream(),
+                    uploadPath.resolve(fileName),
+                    StandardCopyOption.REPLACE_EXISTING);
+
+            employee.setImagePath(fileName);
+
             return new ResponseEntity<>(service.save(employee), HttpStatus.CREATED);
+
         } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
+
 
     @GetMapping("/all-users")
     public ResponseEntity<?> getAll() {

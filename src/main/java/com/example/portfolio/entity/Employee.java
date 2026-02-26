@@ -47,8 +47,10 @@ public class Employee {
     @Column(nullable = false)
     private String password;
 
-    @Column
-    private String token;
+//    @Column
+//    private String token;
+@Column(name = "image_path")
+private String imagePath;
 
 //========================
     @NotBlank(message = "Phone is required")

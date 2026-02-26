@@ -29,6 +29,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     List<Employee> findByPortfolioSkillsContaining(String skill);
 
-    Optional<Employee> findByToken(String token);
+//    Optional<Employee> findByToken(String token);
 
 }

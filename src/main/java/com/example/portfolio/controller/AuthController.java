@@ -1,6 +1,7 @@
 package com.example.portfolio.controller;
 
 import com.example.portfolio.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,12 +25,30 @@ public class AuthController {
         }
     }
 
+//    @PostMapping("/logout")
+//    public ResponseEntity<?> logout() {
+//        try {
+//            return ResponseEntity.ok(service.logout());
+//        } catch (RuntimeException e) {
+//            return ResponseEntity.badRequest().body(e.getMessage());
+//        }
+//
+//
+//    }
+
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(@RequestHeader("Authorization") String token) {
-        try {
-            return ResponseEntity.ok(service.logout(token.replace("Bearer ", "")));
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+    public ResponseEntity<?> logout(HttpServletRequest request) {
+
+        String authHeader = request.getHeader("Authorization");
+
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+
+            String token = authHeader.substring(7);
+            service.logout(token);
         }
+
+        return ResponseEntity.ok("Logged out successfully");
     }
+
+
 }
